@@ -165,3 +165,4 @@ for (pathway in sig_pathways) {
 
 # save the cell chat object
 saveRDS(cellChat, paste0(out_dir, "cell_chat_object.RDS"))
+

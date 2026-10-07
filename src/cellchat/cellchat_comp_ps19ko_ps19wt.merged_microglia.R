@@ -265,6 +265,65 @@ gg2 <- netVisual_bubble(cellChat,
 gg1 + gg2
 ggsave(paste0(out_dir, "naive_t_to_b_cells.ligand_bubble_plot.png"), width=8, height=6)
 
+# Microglia
+
+netVisual_bubble(cellChat,
+                 sources.use = "Microglia",
+                 comparison=c(1,2),
+                 color.text = c("#2166ac","#b2182b"),
+                 angle.x = 45)
+ggsave(paste0(out_dir, "microglia.total_ligand_bubble_plot.png"), width=11, height=11)
+
+
+gg1 <- netVisual_bubble(cellChat,
+                        sources.use = "Microglia",
+                        targets.use = "B Cells",
+                        comparison=c(1,2),
+                        angle.x = 45,
+                        max.dataset = 2,
+                        color.text = c("#2166ac","#b2182b"),
+                        title.name = "Increased signaling in PS19-KO",
+                        remove.isolate = T)
+
+gg2 <- netVisual_bubble(cellChat,
+                        sources.use = "Microglia",
+                        targets.use = "B Cells",
+                        comparison=c(1,2),
+                        angle.x = 45,
+                        max.dataset = 1,
+                        color.text = c("#2166ac","#b2182b"),
+                        title.name = "Decreased signaling in PS19-KO",
+                        remove.isolate = T)
+
+gg1 + gg2
+ggsave(paste0(out_dir, "microglia_to_b_cells.ligand_bubble_plot.png"), width=8, height=6)
+
+
+gg1 <- netVisual_bubble(cellChat,
+                        sources.use = "Microglia",
+                        targets.use = "CD8+",
+                        comparison=c(1,2),
+                        angle.x = 45,
+                        max.dataset = 2,
+                        color.text = c("#2166ac","#b2182b"),
+                        title.name = "Increased signaling in PS19-KO",
+                        remove.isolate = T)
+
+gg2 <- netVisual_bubble(cellChat,
+                        sources.use = "Microglia",
+                        targets.use = "CD8+",
+                        comparison=c(1,2),
+                        angle.x = 45,
+                        max.dataset = 1,
+                        color.text = c("#2166ac","#b2182b"),
+                        title.name = "Decreased signaling in PS19-KO",
+                        remove.isolate = T)
+
+gg1 + gg2
+ggsave(paste0(out_dir, "microglia_to_cd8.ligand_bubble_plot.png"), width=8, height=6)
+
+
+
 # using differential expression analysis
 
 
