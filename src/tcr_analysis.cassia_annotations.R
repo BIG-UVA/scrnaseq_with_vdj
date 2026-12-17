@@ -106,4 +106,78 @@ ggplot(metadata,
   labs(x=NULL, y="Clone Size Counts")
 ggsave(paste0(out_dir, "cell_type.clone_size_barplots.per_condition.png"), width=12, height=8)
 
+# subset plots for paper
+
+unique(metadata$cell_type)
+
+# make names pretty
+
+condition_xref <- data.frame(condition=factor(c("WT", "KO", "PS19-WT", "PS19-KO"),
+                                              levels=c("WT", "KO", "PS19-WT", "PS19-KO")),
+                             condition_plot = factor(c("SYK^WT",
+                                                       "SYK^{Delta*MG}",
+                                                       "PS19~SYK^WT",
+                                                       "PS19~SYK^{Delta*MG}"),
+                                                     levels=c("SYK^WT",
+                                                              "SYK^{Delta*MG}",
+                                                              "PS19~SYK^WT",
+                                                              "PS19~SYK^{Delta*MG}")))
+
+
+# refactor conditions
+
+metadata$condition <- factor(as.character(metadata$condition),
+                             levels=levels(condition_xref$condition))
+
+# merge in pretty ones
+metadata <- merge(metadata,
+                  condition_xref,
+                  by="condition")
+
+subset_cells <- c("CD4+ T Lymphocyte",
+                  "CD8+ T Lymphocyte",
+                  "Disease-Associated Microglia (DAM)",
+                  "Excitatory (Glutamatergic) Neurons",
+                  "T Lymphocyte (Innate-like)")
+
+
+ggplot(metadata[metadata$cell_type %in% subset_cells,],
+       aes(x=condition_plot,
+           fill=cloneSize)) +
+  geom_bar(color="black") +
+  scale_fill_manual(values=rev(colorblind_vector[c(1,3,4,5,7)])) +
+  theme_bw() +
+  scale_x_discrete(labels=function(x) parse(text=x)) +
+  labs(y="Clone Size Counts", x=NULL)
+ggsave(paste0(out_dir, "cell_type_subset.clone_size_barplots.png"), width=6, height=5)
+
+ggplot(metadata[metadata$cell_type %in% subset_cells &
+                  metadata$condition %in% c("PS19-WT", "PS19-KO"),],
+       aes(x=condition_plot,
+           fill=cloneSize)) +
+  geom_bar(color="black") +
+  scale_fill_manual(values=rev(colorblind_vector[c(1,3,4,5,7)])) +
+  theme_bw() +
+  scale_x_discrete(labels=function(x) parse(text=x)) +
+  labs(y="Clone Size Counts", x=NULL)
+ggsave(paste0(out_dir, "cell_type_subset.condition_subset.clone_size_barplots.png"), width=5, height=5)
+
+
+ggplot(metadata[metadata$cell_type %in% subset_cells,],
+       aes(x=condition_plot,
+           fill=cloneSize)) +
+  geom_bar(color="black") +
+  facet_wrap(~ cell_type, ncol=3, scales="free_y") +
+  theme_bw() +
+  theme(axis.text.x = element_text(angle=35, hjust = 1)) +
+  scale_fill_manual(values=rev(colorblind_vector[c(1,3,4,5,7)])) +
+  scale_x_discrete(labels=function(x) parse(text=x)) +
+  labs(x=NULL, y="Clone Size Counts")
+ggsave(paste0(out_dir, "cell_type_subset.clone_size_barplots.per_condition.png"), width=10, height=6)
+
+
+
+
+
+
 
